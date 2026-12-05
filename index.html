@@ -14,71 +14,190 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #dfe7f3;
-      font-family: Arial, sans-serif;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 18% 15%, rgba(84, 104, 255, 0.2), transparent 38%),
+        radial-gradient(ellipse at 85% 85%, rgba(28, 194, 183, 0.13), transparent 35%),
+        #0b1020;
+      color: #eef2ff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .calculator {
-      width: min(340px, calc(100vw - 32px));
-      padding: 18px;
-      border-radius: 22px;
-      background: #1f2937;
-      box-shadow: 0 18px 45px rgba(31, 41, 55, 0.28);
+      width: min(380px, 100%);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(28, 36, 61, 0.96), rgba(17, 23, 42, 0.96));
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+    }
+
+    .calculator-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #7c6cff, #4d8dff);
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand-mark::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background:
+        linear-gradient(#fff, #fff) 0 0 / 7px 7px,
+        linear-gradient(#fff, #fff) 11px 0 / 7px 7px,
+        linear-gradient(#fff, #fff) 0 11px / 7px 7px,
+        linear-gradient(#fff, #fff) 11px 11px / 7px 7px;
+      background-repeat: no-repeat;
+      opacity: 0.95;
+    }
+
+    .heading-group h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .heading-group p {
+      margin: 4px 0 0;
+      color: #8d98b5;
+      font-size: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: #39d6a5;
+      box-shadow: 0 0 14px rgba(57, 214, 165, 0.8);
+    }
+
+    .display-label {
+      display: block;
+      margin: 0 4px 9px;
+      color: #8994b0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
     }
 
     .display {
       width: 100%;
-      height: 88px;
-      margin-bottom: 14px;
-      padding: 14px 16px;
-      border: 0;
-      border-radius: 14px;
-      background: #f8fafc;
-      color: #111827;
-      font-size: 36px;
+      height: 96px;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      background: rgba(8, 13, 27, 0.72);
+      color: #f4f6ff;
+      font-size: clamp(32px, 9vw, 42px);
+      font-variant-numeric: tabular-nums;
       text-align: right;
       outline: none;
+      box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.22);
     }
 
     .buttons {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 11px;
     }
 
     button {
-      height: 62px;
-      border: 0;
-      border-radius: 12px;
-      background: #e5e7eb;
-      color: #111827;
-      font-size: 20px;
-      font-weight: 700;
+      height: 64px;
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 18px;
+      background: #28314a;
+      color: #f0f3ff;
+      font: inherit;
+      font-size: 19px;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.08s ease, filter 0.08s ease;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
     }
 
     button:hover {
-      filter: brightness(1.08);
+      background: #36415e;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
     }
 
     button:active {
-      transform: scale(0.96);
+      transform: translateY(2px) scale(0.97);
+      box-shadow: none;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #a6a0ff;
+      outline-offset: 3px;
     }
 
     .operator {
-      background: #f59e0b;
-      color: white;
+      background: #343451;
+      color: #b6adff;
     }
 
-    .clear {
-      background: #ef4444;
-      color: white;
+    .operator:hover {
+      background: #46446b;
+    }
+
+    .clear,
+    .clear:hover {
+      background: rgba(224, 89, 119, 0.18);
+      color: #ff91a8;
     }
 
     .equals {
-      background: #2563eb;
-      color: white;
+      border-color: transparent;
+      background: linear-gradient(145deg, #7166ff, #4c7dff);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(91, 103, 255, 0.3);
+    }
+
+    .equals:hover {
+      background: linear-gradient(145deg, #8379ff, #6390ff);
+    }
+
+    .keyboard-hint {
+      margin: 18px 0 0;
+      color: #76819e;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 380px) {
+      .calculator {
+        padding: 20px;
+        border-radius: 26px;
+      }
+
+      .buttons {
+        gap: 9px;
+      }
+
+      button {
+        height: 58px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none;
+      }
     }
 
     .zero {
@@ -88,6 +207,16 @@
 </head>
 <body>
   <main class="calculator" aria-label="Calculator">
+    <header class="calculator-header">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div class="heading-group">
+        <h1>Calculator</h1>
+        <p>Simple, clear, and ready.</p>
+      </div>
+      <span class="status-dot" aria-hidden="true"></span>
+    </header>
+
+    <label class="display-label" for="display">DISPLAY</label>
     <input class="display" id="display" value="0" aria-label="Calculator display" readonly>
 
     <div class="buttons">
@@ -115,6 +244,7 @@
       <button type="button" data-value=".">.</button>
       <button class="equals" type="button" data-action="equals">=</button>
     </div>
+    <p class="keyboard-hint">Keyboard ready &nbsp;·&nbsp; Enter to calculate &nbsp;·&nbsp; Esc to clear</p>
   </main>
 
   <script>
@@ -142,7 +272,7 @@
 
       try {
         if (!/^[0-9+\-*/%. ()]+$/.test(expression)) return;
-        const result = Function('\"use strict\"; return (' + expression + ")")();
+        const result = Function('"use strict"; return (' + expression + ")")();
         if (!Number.isFinite(result)) throw new Error("Invalid result");
         expression = String(Number.parseFloat(result.toFixed(10)));
         updateDisplay(expression);
